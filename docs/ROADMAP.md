@@ -26,6 +26,15 @@
 - [ ] Budgets de perf medidos e anotados (com metodologia).
 - [ ] Telemetria 100% local por padrão.
 
+## M6 — Publicação web (pós-MVP, pré-Fase 2)
+
+| Marco | Conteúdo | Demo / DoD |
+|---|---|---|
+| **M6** | Build estático (`wasm-pack` + SvelteKit `adapter-static`) e deploy contínuo em hospedagem gratuita (GitHub Pages; Cloudflare Pages como alternativa) | URL pública jogável: partida vs bot completa, retomada de partida funcionando; CI de deploy verde; custo R$ 0 |
+
+> Publicar é deploy de site estático — a arquitetura local-first (ADR-0001)
+> não exige backend na publicação; telemetria continua 100% local (ADR-0008).
+
 ## Fase 2 — pós-MVP (incremental, só depois do MVP)
 
 - **Backend Go + PostgreSQL:** auth, sync idempotente de replays, ingestão de
