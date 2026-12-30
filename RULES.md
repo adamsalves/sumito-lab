@@ -1,10 +1,12 @@
 # RULES.md — Regras do Sumito (Abalone)
 
-> **ruleset_version: `sumito-1`** · Fonte canônica das regras do Sumito Lab.
+> **ruleset_version: `sumito-1.1`** · Fonte canônica das regras do Sumito Lab.
 > Toda implementação (motor, UI, puzzles) valida contra este documento.
 > Rastreabilidade: **R-XX** = regra · **T-XX** = teste (matriz na §9).
-> Criado em 2026-12-30 a partir do prompt v2 (§2). Alterações exigem novo
-> `ruleset_version` e revisão dos golden files.
+> Criado em 2026-12-30 a partir do prompt v2 (§2). `sumito-1.1` (2026-12-30):
+> pinagem de R-33/R-34 contra fontes primárias (layouts daisy) — nenhuma
+> regra alterada. Alterações exigem novo `ruleset_version` e revisão dos
+> golden files.
 
 ## 1. Tabuleiro e material
 
@@ -139,13 +141,36 @@
 
 - **R-32 `std`** — posição clássica (R-12): black com linhas cheias I–H e
   nariz central em G5–G7; white espelhado na base. 14 por cor.
-- **R-33 `belgian_daisy`** — **[PENDENTE de pinagem]**: dois hexágonos de
-  **7 mármores** (centro + 6 vizinhas), um por cor, em **cantos diagonais
-  opostos** do tabuleiro (layout de torneio desde 1999, Federação Belga de
-  Abalone). As casas exatas serão fixadas em M0 contra a fonte oficial
-  (PDF de setups da referência) — golden file só depois dessa pinagem.
-- **R-34 `french_daisy`** — **[PENDENTE de pinagem]**: variante marguerite;
-  idem R-33 (mesma issue de M0).
+- **R-33 `belgian_daisy`** — layout de torneio desde 1999 (Federação Belga de
+  Abalone): **4 hexágonos de 7 mármores** (centro + 6 vizinhas), cores
+  alternadas nos pares diagonais — **preto em NE-SW** (centros `h8`/`b2`),
+  **branco em NW-SE** (centros `h5`/`b5`); linhas F–D vazias. FEN:
+
+  ```
+  ww1bb/wwwbbb/1ww1bb1/8/9/8/1bb1ww1/bbbwww/bb1ww b 0:0 0 belgian_daisy 0
+  ```
+
+  Fontes: diagrama rotulado do Abalone Online (21/02/2015) · foto oficial do
+  site Abalone S.A. ("Belgian Daisy", Federação Belga) · PlayStrategy (fork
+  lichess), Abalassembly e gym-abalone — idênticos célula a célula.
+  Simétrica a 180° com cores conservadas; troca cores sob espelho horizontal
+  (os campos partem de formas isomorfas — justa).
+- **R-34 `french_daisy`** — "marguerite française" (Abalone Online, 2018):
+  idem R-33 (4 hexágonos de 7), formato "trèfle" — **preto ao Norte e ao
+  Sul** (centros `g6`/`c4`), **branco a Oeste e a Este** (centros `e3`/`e7`);
+  linhas I e A vazias. FEN:
+
+  ```
+  5/2bb2/2bbb2/1wwbbww1/1www1www1/1wwbbww1/2bbb2/2bb2/5 b 0:0 0 french_daisy 0
+  ```
+
+  Fontes: diagrama rotulado do Abalone Online (26/01/2018, ilustrando os 8
+  sumitos 3v2 do início — 4 por campo) · Abalassembly (validada pelo rejeu
+  integral da partida MiGs n. 31299: 31 lances Aba-Pro, todos legais, 6-5) ·
+  gym-abalone (célula a célula; único erro, `g4`, desmentido pelas 3
+  simetrias). Simetrias: 180°, espelho horizontal (e1-e9) e vertical
+  (i7-g6-e5-c4-a3), todas conservando cores — a posição é a mesma sob
+  qualquer orientação; os dois campos partem de formas diferentes.
 - **R-35 `custom`** — qualquer posição válida com 14 mármores por cor
   (sandbox/laboratório), validada pelos invariantes de material.
 
@@ -164,7 +189,7 @@
 | T-01   | 61 casas bijetivas notacional↔linear↔axial      | R-04, R-05, R-06, R-08 |
 | T-02   | Vizinhança: 6 vizinhos por casa interna         | R-07            |
 | T-03   | Direções ↔ deltas bijetivos; ausência de N/S    | R-07            |
-| T-04   | Aba-FEN round-trip golden (std + quiet_plies)   | R-09..R-13      |
+| T-04   | Aba-FEN round-trip golden (std, daisies, quiet_plies) | R-09..R-13, R-33, R-34 |
 | T-05   | Capturas ↔ popcount (cross-check)               | R-10, R-36      |
 | T-06   | Inline sem contato 1–3 casas, caminho vazio     | R-18, R-19      |
 | T-07   | Proibição de salto                              | R-19, R-26      |
